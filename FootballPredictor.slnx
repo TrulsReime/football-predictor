@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="docs/design.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/FootballPredictor.Cli/FootballPredictor.Cli.csproj" />
+    <Project Path="src/FootballPredictor.Core/FootballPredictor.Core.csproj" />
+    <Project Path="src/FootballPredictor.Data/FootballPredictor.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FootballPredictor.Cli.Tests/FootballPredictor.Cli.Tests.csproj" />
+    <Project Path="tests/FootballPredictor.Core.Tests/FootballPredictor.Core.Tests.csproj" />
+    <Project Path="tests/FootballPredictor.Data.Tests/FootballPredictor.Data.Tests.csproj" />
+  </Folder>
+</Solution>

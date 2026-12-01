@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>football-predictor</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FootballPredictor.Core\FootballPredictor.Core.csproj" />
+    <ProjectReference Include="..\FootballPredictor.Data\FootballPredictor.Data.csproj" />
+  </ItemGroup>
+
+</Project>

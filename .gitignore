@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Data and generated output (football-data.co.uk files are not redistributed)
+data/
+out/
+
+# Python
+.ipynb_checkpoints/
+__pycache__/
