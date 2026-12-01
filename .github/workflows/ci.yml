@@ -39,6 +39,8 @@ jobs:
         run: dotnet run --project src/FootballPredictor.Cli -c Release -- ingest
       - name: Backtest
         run: dotnet run --project src/FootballPredictor.Cli -c Release -- backtest
+      - name: Predict
+        run: dotnet run --project src/FootballPredictor.Cli -c Release -- predict
       - uses: actions/upload-artifact@v4
         with:
           name: out
