@@ -11,6 +11,7 @@ try
     return options.Command switch
     {
         "ingest" => await IngestCommand.RunAsync(options, http, CancellationToken.None),
+        "backtest" => await BacktestCommand.RunAsync(options, CancellationToken.None),
         _ => throw new ArgumentException($"The {options.Command} command is not available yet."),
     };
 }

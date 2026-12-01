@@ -37,3 +37,9 @@ jobs:
           head -n 3 fixtures-preview.csv
       - name: Ingest
         run: dotnet run --project src/FootballPredictor.Cli -c Release -- ingest
+      - name: Backtest
+        run: dotnet run --project src/FootballPredictor.Cli -c Release -- backtest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out/
