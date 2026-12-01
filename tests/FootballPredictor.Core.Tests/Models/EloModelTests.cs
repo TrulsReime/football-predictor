@@ -50,6 +50,31 @@ public class EloModelTests
     }
 
     [Fact]
+    public void NewTeam_StartsFromLastSeasonsWeakestTeams()
+    {
+        // "Old" collapses in 2022/23 and never plays again, so its low rating stays frozen.
+        // B, C and D draw every match and stay at 1500. A newcomer in 2024/25 should start
+        // from the weakest teams of 2023/24 (all 1500), not from Old's stale rating.
+        var model = new EloModel(new EloParameters(K: 20, HomeAdvantage: 0));
+        var history = new List<Match>();
+        for (var i = 0; i < 10; i++)
+        {
+            history.Add(Result(new DateOnly(2022, 8, 13).AddDays(i), "A", "Old", 3, 0));
+        }
+
+        foreach (var year in new[] { 2022, 2023 })
+        {
+            history.Add(Result(new DateOnly(year, 9, 1), "B", "C", 0, 0));
+            history.Add(Result(new DateOnly(year, 9, 8), "C", "D", 0, 0));
+            history.Add(Result(new DateOnly(year, 9, 15), "D", "B", 0, 0));
+        }
+
+        model.Fit(history, new DateOnly(2024, 8, 12));
+
+        Assert.Equal(0, model.RatingDifference(new Fixture(new DateOnly(2024, 8, 17), "Newcomer", "B")), 9);
+    }
+
+    [Fact]
     public void RatingDifference_IncludesHomeAdvantage()
     {
         var model = new EloModel(new EloParameters(K: 0, HomeAdvantage: 60));
