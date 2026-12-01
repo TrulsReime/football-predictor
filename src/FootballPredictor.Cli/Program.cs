@@ -1,2 +1,21 @@
-Console.WriteLine("Usage: football-predictor <ingest|backtest|predict> [options]");
-return 0;
+using FootballPredictor.Cli;
+using FootballPredictor.Cli.Commands;
+
+try
+{
+    var options = CliArgsParser.Parse(args);
+
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.UserAgent.ParseAdd("football-predictor/1.0");
+
+    return options.Command switch
+    {
+        "ingest" => await IngestCommand.RunAsync(options, http, CancellationToken.None),
+        _ => throw new ArgumentException($"The {options.Command} command is not available yet."),
+    };
+}
+catch (Exception ex)
+{
+    await Console.Error.WriteLineAsync($"Error: {ex.Message}");
+    return 1;
+}

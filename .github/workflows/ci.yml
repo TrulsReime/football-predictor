@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build-test:
@@ -15,3 +16,24 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
       - run: dotnet test --no-build -c Release
+
+  # Runs the whole pipeline against the real data source.
+  smoke:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Show the fixtures file header
+        run: |
+          curl -fsSL https://www.football-data.co.uk/fixtures.csv -o fixtures-preview.csv
+          head -n 3 fixtures-preview.csv
+      - name: Ingest
+        run: dotnet run --project src/FootballPredictor.Cli -c Release -- ingest
